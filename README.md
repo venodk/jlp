@@ -8,7 +8,7 @@ An array of products. Each element should contain:
 - **productId** String
 - **title** String
 - An array of **colorSwatches**. Each element should contain:
-- **color** String
+  - **color** String
   - **rgbColor** String which is an RGB  representation of the basicColor in a six digit hexadecimal format, e.g. “F0A1C2”.
   - **skuid** String
   - **nowPrice** String which is the price.now represented as a string, including the currency, e.g. “£1.75”. For values that are integer, if they are less £10 return a decimal price, otherwise show an integer price, e.g. “£2.00” or  “£10”.
