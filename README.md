@@ -20,7 +20,7 @@ An array of products. Each element should contain:
 If the query parm is not set default to use ShowWasNow format.
 In all cases use the price formatting as described for nowPrice.
 
-###Looking up RGB values
+### Looking up RGB values
 
 Create a hash table or similar device to translate basicColor to RGB.
 
