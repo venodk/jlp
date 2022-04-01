@@ -30,7 +30,6 @@ public class DressesService {
     }
 
     public List<Product> getDresses() {
-        System.out.println(johnLewisDressApi);
         try {
             HttpHeaders headers = new HttpHeaders();
             headers.set("Accept", MediaType.APPLICATION_JSON_VALUE);
