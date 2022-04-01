@@ -1,8 +1,8 @@
 package com.johnlewis.betechtest.products.controller;
 
 import com.johnlewis.betechtest.products.response.Product;
-import com.johnlewis.betechtest.products.response.ProductDto;
 import com.johnlewis.betechtest.products.service.DressesService;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -25,6 +25,7 @@ public class ProductsController {
     }
 
     @GetMapping( value = "/dresses", produces = MediaType.APPLICATION_JSON_VALUE )
+    @ApiOperation(value = "Endpoint to obtain dress information")
     public ResponseEntity<List<Product>> getDiscountDresses( ) {
         return ResponseEntity.ok(this.dressesService.getDresses());
     }

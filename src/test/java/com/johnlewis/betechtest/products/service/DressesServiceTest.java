@@ -1,11 +1,12 @@
 package com.johnlewis.betechtest.products.service;
 
 import com.johnlewis.betechtest.products.response.ColorSwatchDto;
+import com.johnlewis.betechtest.products.response.Display;
 import com.johnlewis.betechtest.products.response.Product;
 import com.johnlewis.betechtest.products.response.ProductDto;
 import com.johnlewis.betechtest.products.response.ProductResponse;
+import com.johnlewis.betechtest.products.response.ReductionHistoryDto;
 import com.johnlewis.betechtest.products.response.VariantPriceRangeDto;
-import org.apache.logging.log4j.util.PropertiesUtil;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
@@ -80,9 +81,9 @@ public class DressesServiceTest {
         String productId = "productId";
         String title = "title";
         VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
-        variantPriceRangeDto.setDisplay(new VariantPriceRangeDto.Display("10.00", "5.00"));
-        VariantPriceRangeDto.ReductionHistoryDto reductionHistory = new VariantPriceRangeDto.ReductionHistoryDto();
-        reductionHistory.setDisplay(new VariantPriceRangeDto.Display("15.00", "10.00"));
+        variantPriceRangeDto.setDisplay(new Display("10.00", "5.00"));
+        ReductionHistoryDto reductionHistory = new ReductionHistoryDto();
+        reductionHistory.setDisplay(new Display("15.00", "10.00"));
         reductionHistory.setChronology(0);
         variantPriceRangeDto.setReductionHistory(List.of(reductionHistory));
         ColorSwatchDto colorSwatchDto = new ColorSwatchDto();

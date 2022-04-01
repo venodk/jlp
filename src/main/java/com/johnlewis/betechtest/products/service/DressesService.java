@@ -1,12 +1,8 @@
 package com.johnlewis.betechtest.products.service;
 
 import com.johnlewis.betechtest.products.mapper.ProductMapper;
-import com.johnlewis.betechtest.products.mapper.ProductMapperImpl;
-import com.johnlewis.betechtest.products.response.ColorSwatchDto;
 import com.johnlewis.betechtest.products.response.Product;
-import com.johnlewis.betechtest.products.response.ProductDto;
 import com.johnlewis.betechtest.products.response.ProductResponse;
-import com.johnlewis.betechtest.products.response.VariantPriceRangeDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;

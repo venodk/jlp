@@ -1,4 +1,4 @@
-package com.johnlewis.betechtest.products.response;
+package com.johnlewis.betechtest.products.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -2,9 +2,11 @@ package com.johnlewis.betechtest.products.mapper;
 
 import com.johnlewis.betechtest.products.response.ColorSwatch;
 import com.johnlewis.betechtest.products.response.ColorSwatchDto;
+import com.johnlewis.betechtest.products.response.Display;
 import com.johnlewis.betechtest.products.response.Price;
 import com.johnlewis.betechtest.products.response.Product;
 import com.johnlewis.betechtest.products.response.ProductDto;
+import com.johnlewis.betechtest.products.response.ReductionHistoryDto;
 import com.johnlewis.betechtest.products.response.VariantPriceRangeDto;
 import org.junit.jupiter.api.Test;
 
@@ -20,12 +22,12 @@ public class ProductMapperTest {
         String productId = "productId";
         String title = "title";
         VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
-        variantPriceRangeDto.setDisplay(new VariantPriceRangeDto.Display("2.00", "1.00"));
-        VariantPriceRangeDto.ReductionHistoryDto reductionHistory = new VariantPriceRangeDto.ReductionHistoryDto();
-        reductionHistory.setDisplay(new VariantPriceRangeDto.Display("15.00", "10.00"));
+        variantPriceRangeDto.setDisplay(new Display("2.00", "1.00"));
+        ReductionHistoryDto reductionHistory = new ReductionHistoryDto();
+        reductionHistory.setDisplay(new Display("15.00", "10.00"));
         reductionHistory.setChronology(0);
-        VariantPriceRangeDto.ReductionHistoryDto reductionHistory1 = new VariantPriceRangeDto.ReductionHistoryDto();
-        reductionHistory1.setDisplay(new VariantPriceRangeDto.Display("10.00", "5.00"));
+        ReductionHistoryDto reductionHistory1 = new ReductionHistoryDto();
+        reductionHistory1.setDisplay(new Display("10.00", "5.00"));
         reductionHistory1.setChronology(1);
         variantPriceRangeDto.setReductionHistory(List.of(reductionHistory1, reductionHistory));
         ColorSwatchDto colorSwatchDto = new ColorSwatchDto();
@@ -62,9 +64,9 @@ public class ProductMapperTest {
         String productId = "productId";
         String title = "title";
         VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
-        variantPriceRangeDto.setDisplay(new VariantPriceRangeDto.Display("2.00", "1.00"));
-        VariantPriceRangeDto.ReductionHistoryDto reductionHistory = new VariantPriceRangeDto.ReductionHistoryDto();
-        reductionHistory.setDisplay(new VariantPriceRangeDto.Display("15.00", "10.00"));
+        variantPriceRangeDto.setDisplay(new Display("2.00", "1.00"));
+        ReductionHistoryDto reductionHistory = new ReductionHistoryDto();
+        reductionHistory.setDisplay(new Display("15.00", "10.00"));
         reductionHistory.setChronology(0);
         variantPriceRangeDto.setReductionHistory(List.of(reductionHistory));
         ColorSwatchDto colorSwatchDto = new ColorSwatchDto();
@@ -101,7 +103,7 @@ public class ProductMapperTest {
         String productId = "productId";
         String title = "title";
         VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
-        variantPriceRangeDto.setDisplay(new VariantPriceRangeDto.Display("2.00", "1.00"));
+        variantPriceRangeDto.setDisplay(new Display("2.00", "1.00"));
         ColorSwatchDto colorSwatchDto = new ColorSwatchDto();
         colorSwatchDto.setBasicColor("Blue");
         colorSwatchDto.setSkuId("skuId");
