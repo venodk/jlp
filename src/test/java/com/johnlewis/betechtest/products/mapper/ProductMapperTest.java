@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class ProductMapperTest {
 
@@ -131,4 +132,18 @@ public class ProductMapperTest {
 
         assertEquals(product, result);
     }
+
+    @Test
+    void shouldProvideNullResponseForEmptyObjectWhenMappingToPrice() {
+        VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
+        ProductMapper productMapper = ProductMapper.INSTANCE;
+        assertNull(productMapper.toPrice(variantPriceRangeDto));
+    }
+
+    @Test
+    void shouldProvideNullResponseForEmptyObjectWhenMappingToProduct() {
+        ProductMapper productMapper = ProductMapper.INSTANCE;
+        assertNull(productMapper.toProduct(null));
+    }
+
 }
