@@ -26,13 +26,13 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 public class DressesServiceTest {
+    private static final String API_KEY = "xxxxxxxxx";
 
     private final RestTemplate restTemplate = mock(RestTemplate.class);
-
-    private final DressesService dressesService = new DressesService(restTemplate);
+    private final DressesService dressesService = new DressesService(restTemplate, API_KEY);
 
     @Test
-    void shouldThrowExceptionAndReturnEmptyList() {
+    void shouldReturnEmptyListWhenExceptionThrown() {
 
         when(restTemplate.exchange(anyString(), any(HttpMethod.class), any(HttpEntity.class), any(Class.class))).thenThrow(RestClientException.class);
 

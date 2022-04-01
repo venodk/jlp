@@ -39,5 +39,6 @@ If there is invalid data on the input file then write out an empty string or ass
 
 - `Fork this repo` into your own GitLab namespace (you will need a GitLab account).
 - To build the project run `/gradlew clean build`
+- Add your API key from your invitation email to the `jl.api.key` property  
 - Run the springboot app using `./gradlew bootRun` or through the IDE and open [http://localhost:8080/products/dresses](http://localhost:8080/products/dresses) in your browser.
 - View the API documentation via [http://localhost:8080/swagger-ui/](http://localhost:8080/swagger-ui/) in your browser
