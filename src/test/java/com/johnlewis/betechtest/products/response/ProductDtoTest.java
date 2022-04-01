@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ProductDtoTest {
 
     @Test
-    public void shouldBuildProduct() {
+    void shouldBuildProduct() {
         String productId = "productId";
         String title = "title";
         VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();

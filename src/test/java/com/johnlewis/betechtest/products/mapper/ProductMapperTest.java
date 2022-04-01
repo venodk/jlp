@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ProductMapperTest {
 
     @Test
-    public void shouldMapProductWasThenNow() {
+    void shouldMapProductWasThenNow() {
 
         String productId = "productId";
         String title = "title";
@@ -59,7 +59,7 @@ public class ProductMapperTest {
     }
 
     @Test
-    public void shouldMapProductWasNow() {
+    void shouldMapProductWasNow() {
 
         String productId = "productId";
         String title = "title";
@@ -98,7 +98,7 @@ public class ProductMapperTest {
     }
 
     @Test
-    public void shouldMapProductNow() {
+    void shouldMapProductNow() {
 
         String productId = "productId";
         String title = "title";

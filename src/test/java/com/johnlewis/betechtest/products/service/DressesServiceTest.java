@@ -32,7 +32,7 @@ public class DressesServiceTest {
     private final DressesService dressesService = new DressesService(restTemplate);
 
     @Test
-    public void shouldThrowExceptionAndReturnEmptyList() {
+    void shouldThrowExceptionAndReturnEmptyList() {
 
         when(restTemplate.exchange(anyString(), any(HttpMethod.class), any(HttpEntity.class), any(Class.class))).thenThrow(RestClientException.class);
 
@@ -42,7 +42,7 @@ public class DressesServiceTest {
     }
 
     @Test
-    public void shouldReturnEmptyListAsEmptyResponse() {
+    void shouldReturnEmptyListAsEmptyResponse() {
 
         ProductResponse productResponse = new ProductResponse();
         ResponseEntity<ProductResponse> responseEntity = new ResponseEntity<>(productResponse, HttpStatus.OK);
@@ -54,7 +54,7 @@ public class DressesServiceTest {
     }
 
     @Test
-    public void shouldReturnEmptyListAsProductListEmpty() {
+    void shouldReturnEmptyListAsProductListEmpty() {
         ProductResponse productResponse = new ProductResponse();
         productResponse.setProducts(new ArrayList<>());
         ResponseEntity<ProductResponse> responseEntity = new ResponseEntity<>(productResponse, HttpStatus.OK);
@@ -66,7 +66,7 @@ public class DressesServiceTest {
     }
 
     @Test
-    public void shouldReturnProducts() {
+    void shouldReturnProducts() {
         ProductResponse productResponse = new ProductResponse();
         productResponse.setProducts(getProductDtos());
         ResponseEntity<ProductResponse> responseEntity = new ResponseEntity<>(productResponse, HttpStatus.OK);
