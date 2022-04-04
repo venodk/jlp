@@ -5,6 +5,7 @@ import com.johnlewis.betechtest.products.response.ColorSwatchDto;
 import com.johnlewis.betechtest.products.response.Price;
 import com.johnlewis.betechtest.products.response.Product;
 import com.johnlewis.betechtest.products.response.ProductDto;
+import com.johnlewis.betechtest.products.response.ReductionHistoryDto;
 import com.johnlewis.betechtest.products.response.VariantPriceRangeDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -38,11 +39,11 @@ public interface ProductMapper {
         String then = null;
         String now = variantPriceRangeDto.getDisplay().getMax();
 
-        List<VariantPriceRangeDto.ReductionHistoryDto> reductionHistories = variantPriceRangeDto.getReductionHistory();
+        List<ReductionHistoryDto> reductionHistories = variantPriceRangeDto.getReductionHistory();
         // It's possible there has been more than 2 reductions, but we will just take the original price and the first reduction for was and then.
         if (reductionHistories != null && !reductionHistories.isEmpty()) {
-            List<VariantPriceRangeDto.ReductionHistoryDto> sortedReductionHistories = reductionHistories.stream()
-                    .sorted(Comparator.comparingInt(VariantPriceRangeDto.ReductionHistoryDto::getChronology))
+            List<ReductionHistoryDto> sortedReductionHistories = reductionHistories.stream()
+                    .sorted(Comparator.comparingInt(ReductionHistoryDto::getChronology))
                     .collect(Collectors.toList());
             was = sortedReductionHistories.get(0).getDisplay().getMax();
             if (sortedReductionHistories.size() > 1) {

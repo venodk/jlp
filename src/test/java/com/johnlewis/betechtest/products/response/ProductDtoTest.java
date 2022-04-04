@@ -9,13 +9,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ProductDtoTest {
 
     @Test
-    public void shouldBuildProduct() {
+    void shouldBuildProduct() {
         String productId = "productId";
         String title = "title";
         VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
-        variantPriceRangeDto.setDisplay(new VariantPriceRangeDto.Display("10.00", "5.00"));
-        VariantPriceRangeDto.ReductionHistoryDto reductionHistory = new VariantPriceRangeDto.ReductionHistoryDto();
-        reductionHistory.setDisplay(new VariantPriceRangeDto.Display("15.00", "10.00"));
+        variantPriceRangeDto.setDisplay(new Display("10.00", "5.00"));
+        ReductionHistoryDto reductionHistory = new ReductionHistoryDto();
+        reductionHistory.setDisplay(new Display("15.00", "10.00"));
         reductionHistory.setChronology(0);
         variantPriceRangeDto.setReductionHistory(List.of(reductionHistory));
         ColorSwatchDto colorSwatchDto = new ColorSwatchDto();

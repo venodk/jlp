@@ -1,11 +1,12 @@
 package com.johnlewis.betechtest.products.service;
 
 import com.johnlewis.betechtest.products.response.ColorSwatchDto;
+import com.johnlewis.betechtest.products.response.Display;
 import com.johnlewis.betechtest.products.response.Product;
 import com.johnlewis.betechtest.products.response.ProductDto;
 import com.johnlewis.betechtest.products.response.ProductResponse;
+import com.johnlewis.betechtest.products.response.ReductionHistoryDto;
 import com.johnlewis.betechtest.products.response.VariantPriceRangeDto;
-import org.apache.logging.log4j.util.PropertiesUtil;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
@@ -25,13 +26,13 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 public class DressesServiceTest {
+    private static final String API_KEY = "xxxxxxxxx";
 
     private final RestTemplate restTemplate = mock(RestTemplate.class);
-
-    private final DressesService dressesService = new DressesService(restTemplate);
+    private final DressesService dressesService = new DressesService(restTemplate, API_KEY);
 
     @Test
-    public void shouldThrowExceptionAndReturnEmptyList() {
+    void shouldReturnEmptyListWhenExceptionThrown() {
 
         when(restTemplate.exchange(anyString(), any(HttpMethod.class), any(HttpEntity.class), any(Class.class))).thenThrow(RestClientException.class);
 
@@ -41,7 +42,7 @@ public class DressesServiceTest {
     }
 
     @Test
-    public void shouldReturnEmptyListAsEmptyResponse() {
+    void shouldReturnEmptyListAsEmptyResponse() {
 
         ProductResponse productResponse = new ProductResponse();
         ResponseEntity<ProductResponse> responseEntity = new ResponseEntity<>(productResponse, HttpStatus.OK);
@@ -53,7 +54,7 @@ public class DressesServiceTest {
     }
 
     @Test
-    public void shouldReturnEmptyListAsProductListEmpty() {
+    void shouldReturnEmptyListAsProductListEmpty() {
         ProductResponse productResponse = new ProductResponse();
         productResponse.setProducts(new ArrayList<>());
         ResponseEntity<ProductResponse> responseEntity = new ResponseEntity<>(productResponse, HttpStatus.OK);
@@ -65,7 +66,7 @@ public class DressesServiceTest {
     }
 
     @Test
-    public void shouldReturnProducts() {
+    void shouldReturnProducts() {
         ProductResponse productResponse = new ProductResponse();
         productResponse.setProducts(getProductDtos());
         ResponseEntity<ProductResponse> responseEntity = new ResponseEntity<>(productResponse, HttpStatus.OK);
@@ -80,9 +81,9 @@ public class DressesServiceTest {
         String productId = "productId";
         String title = "title";
         VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
-        variantPriceRangeDto.setDisplay(new VariantPriceRangeDto.Display("10.00", "5.00"));
-        VariantPriceRangeDto.ReductionHistoryDto reductionHistory = new VariantPriceRangeDto.ReductionHistoryDto();
-        reductionHistory.setDisplay(new VariantPriceRangeDto.Display("15.00", "10.00"));
+        variantPriceRangeDto.setDisplay(new Display("10.00", "5.00"));
+        ReductionHistoryDto reductionHistory = new ReductionHistoryDto();
+        reductionHistory.setDisplay(new Display("15.00", "10.00"));
         reductionHistory.setChronology(0);
         variantPriceRangeDto.setReductionHistory(List.of(reductionHistory));
         ColorSwatchDto colorSwatchDto = new ColorSwatchDto();

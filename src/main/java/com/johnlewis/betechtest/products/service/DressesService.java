@@ -1,13 +1,10 @@
 package com.johnlewis.betechtest.products.service;
 
 import com.johnlewis.betechtest.products.mapper.ProductMapper;
-import com.johnlewis.betechtest.products.mapper.ProductMapperImpl;
-import com.johnlewis.betechtest.products.response.ColorSwatchDto;
 import com.johnlewis.betechtest.products.response.Product;
-import com.johnlewis.betechtest.products.response.ProductDto;
 import com.johnlewis.betechtest.products.response.ProductResponse;
-import com.johnlewis.betechtest.products.response.VariantPriceRangeDto;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -21,16 +18,15 @@ import java.util.stream.Collectors;
 
 @Service
 public class DressesService {
-
-    private final String johnLewisDressApi = "https://api.johnlewis.com/search/api/rest/v2/catalog/products/search/keyword?q=dresses&key=AIzaSyDD_6O5gUgC4tRW5f9kxC0_76XRC8W7_mI";
-
+    private final String johnLewisDressApi;
     private final RestTemplate restTemplate;
     private final ProductMapper productMapper;
 
     @Autowired
-    DressesService(RestTemplate restTemplate) {
+    DressesService(RestTemplate restTemplate, @Value("${jl.api.key}") String apiKey) {
         this.restTemplate = restTemplate;
         this.productMapper = ProductMapper.INSTANCE;
+        this.johnLewisDressApi = "https://api.johnlewis.com/search/api/rest/v2/catalog/products/search/keyword?q=dresses&key=" + apiKey;
     }
 
     public List<Product> getDresses() {
