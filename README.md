@@ -33,7 +33,7 @@ If there is invalid data on the input file then write out an empty string or ass
 - Unit tests are important. We’d like to see a TDD approach to writing the app. We've included a Junit setup.
 - Put all your assumptions, notes, instructions and improvement suggestions into your README.md.
 - We'll be assessing your coding style and how you've approached this task.
-- You shouldn't spend more than 3 hours on this task, please submit your repo at this point explaining any limitations in the README.md.
+- We don't expect you to spend too long on this, as a guide 3 hours is usually enough.
 
 ## Getting Started
 
