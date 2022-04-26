@@ -26,7 +26,7 @@ public class ProductsController {
 
     @GetMapping( value = "/dresses", produces = MediaType.APPLICATION_JSON_VALUE )
     @ApiOperation(value = "Endpoint to obtain dress information")
-    public ResponseEntity<List<Product>> getDiscountDresses( ) {
+    public ResponseEntity<List<Product>> getDresses( ) {
         return ResponseEntity.ok(this.dressesService.getDresses());
     }
 }

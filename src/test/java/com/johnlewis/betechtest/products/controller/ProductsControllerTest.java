@@ -26,7 +26,7 @@ class ProductsControllerTest {
 
     @Test
     void shouldTest(){
-        ResponseEntity<List<Product>> result = productsController.getDiscountDresses();
+        ResponseEntity<List<Product>> result = productsController.getDresses();
         verify(dressesService).getDresses();
         assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
     }
