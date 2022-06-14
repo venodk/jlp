@@ -25,13 +25,13 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-public class DressesServiceTest {
+class DressesServiceTest {
     private static final String API_KEY = "xxxxxxxxx";
 
     private static final String PRODUCT_ID = "productId";
     private static final String TITLE = "title";
-    private static final String WAS = "10.00";
-    private static final String NOW = "2.00";
+    private static final String WAS = "£10.00";
+    private static final String NOW = "£2.00";
     private static final String COLOR = "Blue";
     private static final String SKU_ID = "skuId";
 

@@ -16,13 +16,13 @@ import java.util.List;
 import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-public class ProductMapperTest {
+class ProductMapperTest {
 
     private static final String PRODUCT_ID = "productId";
     private static final String TITLE = "title";
-    private static final String WAS = "15.00";
-    private static final String THEN = "10.00";
-    private static final String NOW = "5.00";
+    private static final String WAS = "£15.00";
+    private static final String THEN = "£10.00";
+    private static final String NOW = "£5.00";
     private static final String COLOR = "Blue";
     private static final String SKU_ID = "skuId1";
 
