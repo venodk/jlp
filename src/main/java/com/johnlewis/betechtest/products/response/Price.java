@@ -1,7 +1,6 @@
 package com.johnlewis.betechtest.products.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import lombok.AllArgsConstructor;
 import lombok.Data;
 
 /**
@@ -10,10 +9,9 @@ import lombok.Data;
  * For a prodcut that has been reduced more than once it will have all values.
  */
 @Data
-@AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Price {
-    private String was;
-    private String then;
-    private String now;
+    private final String was;
+    private final String then;
+    private final String now;
 }

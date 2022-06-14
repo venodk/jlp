@@ -7,6 +7,7 @@ import com.johnlewis.betechtest.products.response.Product;
 import com.johnlewis.betechtest.products.response.ProductDto;
 import com.johnlewis.betechtest.products.response.ReductionHistoryDto;
 import com.johnlewis.betechtest.products.response.VariantPriceRangeDto;
+import org.mapstruct.InjectionStrategy;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
@@ -15,7 +16,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Mapper
+@Mapper(injectionStrategy = InjectionStrategy.CONSTRUCTOR)
 public interface ProductMapper {
     ProductMapper INSTANCE = Mappers.getMapper(ProductMapper.class);
 
@@ -41,6 +42,9 @@ public interface ProductMapper {
 
         List<ReductionHistoryDto> reductionHistories = variantPriceRangeDto.getReductionHistory();
         // It's possible there has been more than 2 reductions, but we will just take the original price and the first reduction for was and then.
+        // Products can have a min and max price in the instance there is a range for a particular product
+        // (e.g. age 9 dress may be cheaper than an age 11 dress)
+        // For simplicity we will assume the max and min prices are the same and there is no range.
         if (reductionHistories != null && !reductionHistories.isEmpty()) {
             List<ReductionHistoryDto> sortedReductionHistories = reductionHistories.stream()
                     .sorted(Comparator.comparingInt(ReductionHistoryDto::getChronology))
