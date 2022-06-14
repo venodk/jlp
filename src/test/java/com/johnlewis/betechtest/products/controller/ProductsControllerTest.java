@@ -4,6 +4,7 @@ import com.johnlewis.betechtest.products.response.ColorSwatch;
 import com.johnlewis.betechtest.products.response.Price;
 import com.johnlewis.betechtest.products.response.Product;
 import com.johnlewis.betechtest.products.service.DressesService;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -16,15 +17,14 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
-import static org.mockito.Mockito.when;
 
 class ProductsControllerTest {
 
     private static final String PRODUCT_ID = "productId";
     private static final String TITLE = "title";
-    private static final String WAS = "15.00";
-    private static final String THEN = "10.00";
-    private static final String NOW = "5.00";
+    private static final String WAS = "£15.00";
+    private static final String THEN = "£10.00";
+    private static final String NOW = "£5.00";
     private static final String COLOR = "Blue";
     private static final String SKU_ID = "skuId1";
     private static final Price PRICE = new Price(WAS, THEN, NOW);
