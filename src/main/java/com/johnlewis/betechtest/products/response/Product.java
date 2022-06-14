@@ -1,15 +1,15 @@
 package com.johnlewis.betechtest.products.response;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.util.List;
 
 @Data
-@NoArgsConstructor
+@AllArgsConstructor
 public class Product {
-    private String productId;
-    private String title;
-    private Price price;
-    private List<ColorSwatch> colorSwatches;
+    private final String productId;
+    private final String title;
+    private final Price price;
+    private final List<ColorSwatch> colorSwatches;
 }

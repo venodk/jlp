@@ -10,133 +10,84 @@ import com.johnlewis.betechtest.products.response.ReductionHistoryDto;
 import com.johnlewis.betechtest.products.response.VariantPriceRangeDto;
 import org.junit.jupiter.api.Test;
 
+import java.util.Collections;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class ProductMapperTest {
 
+    private static final String PRODUCT_ID = "productId";
+    private static final String TITLE = "title";
+    private static final String WAS = "15.00";
+    private static final String THEN = "10.00";
+    private static final String NOW = "5.00";
+    private static final String COLOR = "Blue";
+    private static final String SKU_ID = "skuId1";
+
+    private final ProductMapper productMapper = ProductMapper.INSTANCE;
+
     @Test
     void shouldMapProductWasThenNow() {
+        ProductDto productDto = new ProductDto(
+                PRODUCT_ID, TITLE,
+                buildVariantPriceRangeDto(WAS, THEN, NOW),
+                List.of(new ColorSwatchDto(COLOR, SKU_ID))
+        );
 
-        String productId = "productId";
-        String title = "title";
-        VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
-        variantPriceRangeDto.setDisplay(new Display("2.00", "1.00"));
-        ReductionHistoryDto reductionHistory = new ReductionHistoryDto();
-        reductionHistory.setDisplay(new Display("15.00", "10.00"));
-        reductionHistory.setChronology(0);
-        ReductionHistoryDto reductionHistory1 = new ReductionHistoryDto();
-        reductionHistory1.setDisplay(new Display("10.00", "5.00"));
-        reductionHistory1.setChronology(1);
-        variantPriceRangeDto.setReductionHistory(List.of(reductionHistory1, reductionHistory));
-        ColorSwatchDto colorSwatchDto = new ColorSwatchDto();
-        colorSwatchDto.setBasicColor("Blue");
-        colorSwatchDto.setSkuId("skuId");
-        ColorSwatchDto colorSwatchDto1 = new ColorSwatchDto();
-        colorSwatchDto1.setBasicColor("Red");
-        colorSwatchDto1.setSkuId("skuId1");
-        List<ColorSwatchDto> colorSwatchDtos = List.of(colorSwatchDto, colorSwatchDto1);
+        Product product = new Product(
+                PRODUCT_ID, TITLE,
+                new Price(WAS, THEN, NOW),
+                List.of(new ColorSwatch(COLOR, SKU_ID))
+        );
 
-        ProductDto productDto = new ProductDto();
-        productDto.setProductId(productId);
-        productDto.setTitle(title);
-        productDto.setColorSwatches(colorSwatchDtos);
-        productDto.setVariantPriceRange(variantPriceRangeDto);
-
-        Product product = new Product();
-        product.setProductId(productId);
-        product.setTitle(title);
-        ColorSwatch colorSwatch = new ColorSwatch("Blue", "skuId");
-        ColorSwatch colorSwatch1 = new ColorSwatch("Red", "skuId1");
-        product.setColorSwatches(List.of(colorSwatch, colorSwatch1));
-        product.setPrice(new Price("15.00", "10.00", "2.00"));
-
-        ProductMapper productMapper = ProductMapper.INSTANCE;
         Product result = productMapper.toProduct(productDto);
 
-        assertEquals(product, result);
+        assertThat(result).isEqualTo(product);
     }
 
     @Test
     void shouldMapProductWasNow() {
+        ProductDto productDto = new ProductDto(
+                PRODUCT_ID, TITLE,
+                buildVariantPriceRangeDto(WAS, null, NOW),
+                List.of(new ColorSwatchDto(COLOR, SKU_ID))
+        );
 
-        String productId = "productId";
-        String title = "title";
-        VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
-        variantPriceRangeDto.setDisplay(new Display("2.00", "1.00"));
-        ReductionHistoryDto reductionHistory = new ReductionHistoryDto();
-        reductionHistory.setDisplay(new Display("15.00", "10.00"));
-        reductionHistory.setChronology(0);
-        variantPriceRangeDto.setReductionHistory(List.of(reductionHistory));
-        ColorSwatchDto colorSwatchDto = new ColorSwatchDto();
-        colorSwatchDto.setBasicColor("Blue");
-        colorSwatchDto.setSkuId("skuId");
-        ColorSwatchDto colorSwatchDto1 = new ColorSwatchDto();
-        colorSwatchDto1.setBasicColor("Red");
-        colorSwatchDto1.setSkuId("skuId1");
-        List<ColorSwatchDto> colorSwatchDtos = List.of(colorSwatchDto, colorSwatchDto1);
+        Product product = new Product(
+                PRODUCT_ID, TITLE,
+                new Price(WAS, null, NOW),
+                List.of(new ColorSwatch(COLOR, SKU_ID))
+        );
 
-        ProductDto productDto = new ProductDto();
-        productDto.setProductId(productId);
-        productDto.setTitle(title);
-        productDto.setColorSwatches(colorSwatchDtos);
-        productDto.setVariantPriceRange(variantPriceRangeDto);
-
-        Product product = new Product();
-        product.setProductId(productId);
-        product.setTitle(title);
-        ColorSwatch colorSwatch = new ColorSwatch("Blue", "skuId");
-        ColorSwatch colorSwatch1 = new ColorSwatch("Red", "skuId1");
-        product.setColorSwatches(List.of(colorSwatch, colorSwatch1));
-        product.setPrice(new Price("15.00", null, "2.00"));
-
-        ProductMapper productMapper = ProductMapper.INSTANCE;
         Product result = productMapper.toProduct(productDto);
 
-        assertEquals(product, result);
+        assertThat(result).isEqualTo(product);
     }
 
     @Test
     void shouldMapProductNow() {
+        ProductDto productDto = new ProductDto(
+                PRODUCT_ID, TITLE,
+                buildVariantPriceRangeDto(null, null, NOW),
+                List.of(new ColorSwatchDto(COLOR, SKU_ID))
+        );
 
-        String productId = "productId";
-        String title = "title";
-        VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
-        variantPriceRangeDto.setDisplay(new Display("2.00", "1.00"));
-        ColorSwatchDto colorSwatchDto = new ColorSwatchDto();
-        colorSwatchDto.setBasicColor("Blue");
-        colorSwatchDto.setSkuId("skuId");
-        ColorSwatchDto colorSwatchDto1 = new ColorSwatchDto();
-        colorSwatchDto1.setBasicColor("Red");
-        colorSwatchDto1.setSkuId("skuId1");
-        List<ColorSwatchDto> colorSwatchDtos = List.of(colorSwatchDto, colorSwatchDto1);
+        Product product = new Product(
+                PRODUCT_ID, TITLE,
+                new Price(null, null, NOW),
+                List.of(new ColorSwatch(COLOR, SKU_ID))
+        );
 
-        ProductDto productDto = new ProductDto();
-        productDto.setProductId(productId);
-        productDto.setTitle(title);
-        productDto.setColorSwatches(colorSwatchDtos);
-        productDto.setVariantPriceRange(variantPriceRangeDto);
-
-        Product product = new Product();
-        product.setProductId(productId);
-        product.setTitle(title);
-        ColorSwatch colorSwatch = new ColorSwatch("Blue", "skuId");
-        ColorSwatch colorSwatch1 = new ColorSwatch("Red", "skuId1");
-        product.setColorSwatches(List.of(colorSwatch, colorSwatch1));
-        product.setPrice(new Price(null, null, "2.00"));
-
-        ProductMapper productMapper = ProductMapper.INSTANCE;
         Product result = productMapper.toProduct(productDto);
 
-        assertEquals(product, result);
+        assertThat(result).isEqualTo(product);
     }
 
     @Test
     void shouldProvideNullResponseForEmptyObjectWhenMappingToPrice() {
-        VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
-        ProductMapper productMapper = ProductMapper.INSTANCE;
+        VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto(null, null);
         assertNull(productMapper.toPrice(variantPriceRangeDto));
     }
 
@@ -146,4 +97,24 @@ public class ProductMapperTest {
         assertNull(productMapper.toProduct(null));
     }
 
+    private VariantPriceRangeDto buildVariantPriceRangeDto(String was, String then, String now) {
+        if(now != null && was != null && then != null) {
+            return new VariantPriceRangeDto(
+                    new Display(now),List.of(
+                    new ReductionHistoryDto(0, new Display(was)),
+                    new ReductionHistoryDto(1, new Display(then))
+            ));
+        } else if(now != null && was != null) {
+            return new VariantPriceRangeDto(
+                    new Display(now),List.of(
+                    new ReductionHistoryDto(0, new Display(was))
+            ));
+        } else if(now != null) {
+            return new VariantPriceRangeDto(
+                    new Display(now), Collections.emptyList()
+            );
+        } else {
+            return new VariantPriceRangeDto(null, null);
+        }
+    }
 }

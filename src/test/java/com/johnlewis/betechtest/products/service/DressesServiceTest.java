@@ -15,7 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
-import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -27,6 +27,13 @@ import static org.mockito.Mockito.when;
 
 public class DressesServiceTest {
     private static final String API_KEY = "xxxxxxxxx";
+
+    private static final String PRODUCT_ID = "productId";
+    private static final String TITLE = "title";
+    private static final String WAS = "10.00";
+    private static final String NOW = "2.00";
+    private static final String COLOR = "Blue";
+    private static final String SKU_ID = "skuId";
 
     private final RestTemplate restTemplate = mock(RestTemplate.class);
     private final DressesService dressesService = new DressesService(restTemplate, API_KEY);
@@ -44,7 +51,7 @@ public class DressesServiceTest {
     @Test
     void shouldReturnEmptyListAsEmptyResponse() {
 
-        ProductResponse productResponse = new ProductResponse();
+        ProductResponse productResponse = null;
         ResponseEntity<ProductResponse> responseEntity = new ResponseEntity<>(productResponse, HttpStatus.OK);
         when(restTemplate.exchange(anyString(), any(HttpMethod.class), any(HttpEntity.class), any(Class.class))).thenReturn(responseEntity);
 
@@ -55,8 +62,7 @@ public class DressesServiceTest {
 
     @Test
     void shouldReturnEmptyListAsProductListEmpty() {
-        ProductResponse productResponse = new ProductResponse();
-        productResponse.setProducts(new ArrayList<>());
+        ProductResponse productResponse = new ProductResponse(Collections.emptyList());
         ResponseEntity<ProductResponse> responseEntity = new ResponseEntity<>(productResponse, HttpStatus.OK);
         when(restTemplate.exchange(anyString(), any(HttpMethod.class), any(HttpEntity.class), any(Class.class))).thenReturn(responseEntity);
 
@@ -67,8 +73,7 @@ public class DressesServiceTest {
 
     @Test
     void shouldReturnProducts() {
-        ProductResponse productResponse = new ProductResponse();
-        productResponse.setProducts(getProductDtos());
+        ProductResponse productResponse = new ProductResponse(getProductDtos());
         ResponseEntity<ProductResponse> responseEntity = new ResponseEntity<>(productResponse, HttpStatus.OK);
         when(restTemplate.exchange(anyString(), any(HttpMethod.class), any(HttpEntity.class), any(Class.class))).thenReturn(responseEntity);
 
@@ -78,25 +83,17 @@ public class DressesServiceTest {
     }
 
     private List<ProductDto> getProductDtos() {
-        String productId = "productId";
-        String title = "title";
-        VariantPriceRangeDto variantPriceRangeDto = new VariantPriceRangeDto();
-        variantPriceRangeDto.setDisplay(new Display("10.00", "5.00"));
-        ReductionHistoryDto reductionHistory = new ReductionHistoryDto();
-        reductionHistory.setDisplay(new Display("15.00", "10.00"));
-        reductionHistory.setChronology(0);
-        variantPriceRangeDto.setReductionHistory(List.of(reductionHistory));
-        ColorSwatchDto colorSwatchDto = new ColorSwatchDto();
-        colorSwatchDto.setBasicColor("Blue");
-        colorSwatchDto.setSkuId("skuId");
-        List<ColorSwatchDto> colorSwatchDtos = List.of(colorSwatchDto);
-
-        ProductDto productDto = new ProductDto();
-        productDto.setProductId(productId);
-        productDto.setTitle(title);
-        productDto.setColorSwatches(colorSwatchDtos);
-        productDto.setVariantPriceRange(variantPriceRangeDto);
-        return List.of(productDto);
+        return List.of(new ProductDto(
+                PRODUCT_ID,
+                TITLE,
+                buildVariantPriceRangeDto(),
+                List.of(new ColorSwatchDto(COLOR, SKU_ID)))
+        );
     }
 
+    private VariantPriceRangeDto buildVariantPriceRangeDto() {
+        return new VariantPriceRangeDto(
+                new Display(NOW),List.of(
+                new ReductionHistoryDto(0, new Display(WAS))));
+    }
 }

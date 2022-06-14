@@ -6,6 +6,6 @@ import lombok.Data;
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ReductionHistoryDto {
-    private int chronology;
-    private Display display;
+    private final int chronology;
+    private final Display display;
 }
