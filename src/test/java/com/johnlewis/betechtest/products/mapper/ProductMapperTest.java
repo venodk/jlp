@@ -1,7 +1,5 @@
 package com.johnlewis.betechtest.products.mapper;
 
-import com.johnlewis.betechtest.products.response.ColorSwatch;
-import com.johnlewis.betechtest.products.response.ColorSwatchDto;
 import com.johnlewis.betechtest.products.response.Display;
 import com.johnlewis.betechtest.products.response.Price;
 import com.johnlewis.betechtest.products.response.Product;
@@ -23,8 +21,6 @@ class ProductMapperTest {
     private static final String WAS = "£15.00";
     private static final String THEN = "£10.00";
     private static final String NOW = "£5.00";
-    private static final String COLOR = "Blue";
-    private static final String SKU_ID = "skuId1";
 
     private final ProductMapper productMapper = ProductMapper.INSTANCE;
 
@@ -32,14 +28,12 @@ class ProductMapperTest {
     void shouldMapProductWasThenNow() {
         ProductDto productDto = new ProductDto(
                 PRODUCT_ID, TITLE,
-                buildVariantPriceRangeDto(WAS, THEN, NOW),
-                List.of(new ColorSwatchDto(COLOR, SKU_ID))
+                buildVariantPriceRangeDto(WAS, THEN, NOW)
         );
 
         Product product = new Product(
                 PRODUCT_ID, TITLE,
-                new Price(WAS, THEN, NOW),
-                List.of(new ColorSwatch(COLOR, SKU_ID))
+                new Price(WAS, THEN, NOW)
         );
 
         Product result = productMapper.toProduct(productDto);
@@ -51,14 +45,12 @@ class ProductMapperTest {
     void shouldMapProductWasNow() {
         ProductDto productDto = new ProductDto(
                 PRODUCT_ID, TITLE,
-                buildVariantPriceRangeDto(WAS, null, NOW),
-                List.of(new ColorSwatchDto(COLOR, SKU_ID))
+                buildVariantPriceRangeDto(WAS, null, NOW)
         );
 
         Product product = new Product(
                 PRODUCT_ID, TITLE,
-                new Price(WAS, null, NOW),
-                List.of(new ColorSwatch(COLOR, SKU_ID))
+                new Price(WAS, null, NOW)
         );
 
         Product result = productMapper.toProduct(productDto);
@@ -70,14 +62,12 @@ class ProductMapperTest {
     void shouldMapProductNow() {
         ProductDto productDto = new ProductDto(
                 PRODUCT_ID, TITLE,
-                buildVariantPriceRangeDto(null, null, NOW),
-                List.of(new ColorSwatchDto(COLOR, SKU_ID))
+                buildVariantPriceRangeDto(null, null, NOW)
         );
 
         Product product = new Product(
                 PRODUCT_ID, TITLE,
-                new Price(null, null, NOW),
-                List.of(new ColorSwatch(COLOR, SKU_ID))
+                new Price(null, null, NOW)
         );
 
         Product result = productMapper.toProduct(productDto);
@@ -98,18 +88,18 @@ class ProductMapperTest {
     }
 
     private VariantPriceRangeDto buildVariantPriceRangeDto(String was, String then, String now) {
-        if(now != null && was != null && then != null) {
+        if (now != null && was != null && then != null) {
             return new VariantPriceRangeDto(
-                    new Display(now),List.of(
+                    new Display(now), List.of(
                     new ReductionHistoryDto(0, new Display(was)),
                     new ReductionHistoryDto(1, new Display(then))
             ));
-        } else if(now != null && was != null) {
+        } else if (now != null && was != null) {
             return new VariantPriceRangeDto(
-                    new Display(now),List.of(
+                    new Display(now), List.of(
                     new ReductionHistoryDto(0, new Display(was))
             ));
-        } else if(now != null) {
+        } else if (now != null) {
             return new VariantPriceRangeDto(
                     new Display(now), Collections.emptyList()
             );

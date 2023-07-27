@@ -1,6 +1,5 @@
 package com.johnlewis.betechtest.products;
 
-import com.johnlewis.betechtest.products.response.ColorSwatch;
 import com.johnlewis.betechtest.products.response.Price;
 import com.johnlewis.betechtest.products.response.Product;
 import com.johnlewis.betechtest.products.service.DressesService;
@@ -26,51 +25,48 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class ProductsApplicationTests {
 
-	private static final String PRODUCT_ID = "productId";
-	private static final String TITLE = "title";
-	private static final String WAS = "15.00";
-	private static final String THEN = "10.00";
-	private static final String NOW = "5.00";
-	private static final String COLOR = "Blue";
-	private static final String SKU_ID = "skuId1";
-	private static final Price PRICE = new Price(WAS, THEN, NOW);
-	private static final List<ColorSwatch> COLOR_SWATCHES = List.of(new ColorSwatch(COLOR, SKU_ID));
+    private static final String PRODUCT_ID = "productId";
+    private static final String TITLE = "title";
+    private static final String WAS = "15.00";
+    private static final String THEN = "10.00";
+    private static final String NOW = "5.00";
+    private static final Price PRICE = new Price(WAS, THEN, NOW);
 
-	private String url;
+    private String url;
 
-	@LocalServerPort
-	private int port;
+    @LocalServerPort
+    private int port;
 
-	@Autowired
-	private TestRestTemplate restTemplate;
+    @Autowired
+    private TestRestTemplate restTemplate;
 
-	@MockBean
-	private DressesService dressesService;
+    @MockBean
+    private DressesService dressesService;
 
-	@BeforeEach
-	void before() {
-		url = "http://localhost:" + port;
-	}
+    @BeforeEach
+    void before() {
+        url = "http://localhost:" + port;
+    }
 
-	@AfterEach
-	void after(){
-		verifyNoMoreInteractions(dressesService);
-	}
+    @AfterEach
+    void after() {
+        verifyNoMoreInteractions(dressesService);
+    }
 
-	@Test
-	public void getDresses() throws Exception {
-		String path = "/products/dresses";
-		given(dressesService.getDresses()).willReturn(List.of(new Product(PRODUCT_ID, TITLE, PRICE, COLOR_SWATCHES)));
-		String expectedProductArray = "[" +
-				"{\"productId\":\"" + PRODUCT_ID + "\"," +
-				"\"title\":\"" + TITLE + "\"," +
-				"\"price\":{\"was\":\""+ WAS +"\",\"then\":\""+ THEN + "\",\"now\":\""+ NOW +"\"}," +
-				"\"colorSwatches\":[{\"color\":\""+ COLOR +"\",\"skuId\":\""+ SKU_ID +"\"}]}]";
+    @Test
+    public void getDresses() throws Exception {
+        String path = "/products/dresses";
+        given(dressesService.getDresses()).willReturn(List.of(new Product(PRODUCT_ID, TITLE, PRICE)));
+        String expectedProductArray = "[{" +
+                "\"productId\":\"" + PRODUCT_ID + "\"," +
+                "\"title\":\"" + TITLE + "\"," +
+                "\"price\":{\"was\":\"" + WAS + "\",\"then\":\"" + THEN + "\",\"now\":\"" + NOW + "\"}" +
+                "}]";
 
-		ResponseEntity<String> response = restTemplate.getForEntity(new URL(url + path).toString(), String.class);
+        ResponseEntity<String> response = restTemplate.getForEntity(new URL(url + path).toString(), String.class);
 
-		assertEquals(HttpStatus.OK, response.getStatusCode());
-		assertEquals(expectedProductArray, response.getBody());
-		verify(dressesService).getDresses();
-	}
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(expectedProductArray, response.getBody());
+        verify(dressesService).getDresses();
+    }
 }

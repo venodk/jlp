@@ -1,6 +1,5 @@
 package com.johnlewis.betechtest.products.service;
 
-import com.johnlewis.betechtest.products.response.ColorSwatchDto;
 import com.johnlewis.betechtest.products.response.Display;
 import com.johnlewis.betechtest.products.response.Product;
 import com.johnlewis.betechtest.products.response.ProductDto;
@@ -30,8 +29,6 @@ class DressesServiceTest {
     private static final String TITLE = "title";
     private static final String WAS = "£10.00";
     private static final String NOW = "£2.00";
-    private static final String COLOR = "Blue";
-    private static final String SKU_ID = "skuId";
 
     private final RestTemplate restTemplate = mock(RestTemplate.class);
     private final DressesService dressesService = new DressesService(restTemplate, "apiUrl");
@@ -84,14 +81,13 @@ class DressesServiceTest {
         return List.of(new ProductDto(
                 PRODUCT_ID,
                 TITLE,
-                buildVariantPriceRangeDto(),
-                List.of(new ColorSwatchDto(COLOR, SKU_ID)))
-        );
+                buildVariantPriceRangeDto()
+        ));
     }
 
     private VariantPriceRangeDto buildVariantPriceRangeDto() {
         return new VariantPriceRangeDto(
-                new Display(NOW),List.of(
+                new Display(NOW), List.of(
                 new ReductionHistoryDto(0, new Display(WAS))));
     }
 }
