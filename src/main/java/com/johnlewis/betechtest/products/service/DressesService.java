@@ -23,10 +23,10 @@ public class DressesService {
     private final ProductMapper productMapper;
 
     @Autowired
-    DressesService(RestTemplate restTemplate, @Value("${jl.api.key}") String apiKey) {
+    DressesService(RestTemplate restTemplate, @Value("${jl.api.url}") String apiUrl) {
         this.restTemplate = restTemplate;
         this.productMapper = ProductMapper.INSTANCE;
-        this.johnLewisDressApi = "https://api.johnlewis.com/search/api/rest/v2/catalog/products/search/keyword?q=dresses&key=" + apiKey;
+        this.johnLewisDressApi = apiUrl;
     }
 
     public List<Product> getDresses() {

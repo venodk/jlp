@@ -6,10 +6,9 @@ This application exposes an API to return dresses, using data from the John Lewi
 if you haven't used this framework or libraries before - use the existing implementation and tests as a guide.
 
 ## Starting the application
-The application can be started using Gradle. You must provide your API key as an environment variable.  Please contact recruitment if you cannot find
-the API key.  You should be able to find it in a previous email from us:
+The application can be started using Gradle:
 ```shell
-PRODUCTS_API_KEY=<INSERT KEY HERE> ./gradlew bootRun
+./gradlew bootRun
 ```
 Once started the application will return product information from the product search API via this endpoint:
 

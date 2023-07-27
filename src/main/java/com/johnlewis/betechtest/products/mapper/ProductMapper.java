@@ -1,7 +1,5 @@
 package com.johnlewis.betechtest.products.mapper;
 
-import com.johnlewis.betechtest.products.response.ColorSwatch;
-import com.johnlewis.betechtest.products.response.ColorSwatchDto;
 import com.johnlewis.betechtest.products.response.Price;
 import com.johnlewis.betechtest.products.response.Product;
 import com.johnlewis.betechtest.products.response.ProductDto;
@@ -22,15 +20,8 @@ public interface ProductMapper {
 
     @Mapping(target = "productId", source = "productId")
     @Mapping(target = "title", source = "title")
-    @Mapping(target = "colorSwatches", source = "colorSwatches")
     @Mapping(target = "price", source = "variantPriceRange")
     Product toProduct(ProductDto productDto);
-
-    default List<ColorSwatch> toColorSwatches(List<ColorSwatchDto> colorSwatches) {
-        return colorSwatches.stream()
-                .map(colorSwatchDto -> new ColorSwatch(colorSwatchDto.getBasicColor(), colorSwatchDto.getSkuId()))
-                .collect(Collectors.toList());
-    }
 
     default Price toPrice(VariantPriceRangeDto variantPriceRangeDto) {
         if (variantPriceRangeDto == null || variantPriceRangeDto.getDisplay() == null) {
