@@ -26,8 +26,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 class DressesServiceTest {
-    private static final String API_KEY = "xxxxxxxxx";
-
     private static final String PRODUCT_ID = "productId";
     private static final String TITLE = "title";
     private static final String WAS = "£10.00";
@@ -36,7 +34,7 @@ class DressesServiceTest {
     private static final String SKU_ID = "skuId";
 
     private final RestTemplate restTemplate = mock(RestTemplate.class);
-    private final DressesService dressesService = new DressesService(restTemplate, API_KEY);
+    private final DressesService dressesService = new DressesService(restTemplate, "apiUrl");
 
     @Test
     void shouldReturnEmptyListWhenExceptionThrown() {
