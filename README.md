@@ -46,8 +46,8 @@ Highlights the discount that has been applied to this product. The format return
 | `ShowWasThenNow` | “Was £x.xx, then £y.yy, now £z.zz”. If there is no value in price.then, display as per ShowWasNow. |
 | `ShowPercDscount` | “x% off - now £y.yy”  |
 
-Prices within the label should be formatted as per nowPrice above.
-If `labelType` is not specified or has any other value, display as per ShowWasNow.
+* Prices within the label should be formatted as per nowPrice above.
+* If `labelType` is not specified or has any other value, display as per ShowWasNow.
 
 ### Trapping errors with the data provided by the API
 If there is invalid data returned from the internal api providing the dresses data, prefer an empty string / assume a value of zero / skip the record rather than creating complex error handling.
