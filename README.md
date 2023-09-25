@@ -40,11 +40,11 @@ Current price represented as a string, including the currency, e.g. “£1.75”
 ### priceLabel (String)
 Highlights the discount that has been applied to this product. The format returned depends on the value of (optional) query parameter `labelType`
 
-| labelType | format of priceLabel |
-| ------ | ------ |
-| `ShowWasNow` | “Was £x.xx, now £y.yy”  |
+| labelType | format of priceLabel                                                                         |
+| ------ |----------------------------------------------------------------------------------------------|
+| `ShowWasNow` | “Was £x.xx, now £y.yy”                                                                       |
 | `ShowWasThenNow` | “Was £x.xx, then £y.yy, now £z.zz”. If there is no value in price.then, display as per ShowWasNow. |
-| `ShowPercDscount` | “x% off - now £y.yy”  |
+| `ShowPercDscount` | “x% off - now £y.yy”. This should be the percentage reduction from the `was` price.          |
 
 * Prices within the label should be formatted as per nowPrice above.
 * If `labelType` is not specified or has any other value, display as per ShowWasNow.
