@@ -52,8 +52,7 @@ public class DressesService {
         if (productResponse != null && productResponse.getProducts() != null) {
             final List<Product> mappedProducts = productResponse.getProducts().stream()
                 .map(this::errorHandledProductMapping)
-                .collect(Collectors.toList())
-                .stream().filter(Objects::nonNull)
+                .filter(Objects::nonNull)
                 .collect(Collectors.toList());
             products.addAll(mappedProducts);
         }
