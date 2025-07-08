@@ -1,25 +1,34 @@
 # JLP Back-end Technical Test - Dresses
 
 ## About
-This application exposes an API to return dresses, using data from the John Lewis product search API.  This is a Java gradle project that uses 
-[SpringBoot](https://spring.io/projects/spring-boot), [MapStruct](https://mapstruct.org/) and [Lombok](https://projectlombok.org/).  Don't worry
+
+This application exposes an API to return dresses, using data from the John Lewis product search API. This is a Java
+gradle project that uses
+[SpringBoot](https://spring.io/projects/spring-boot), [MapStruct](https://mapstruct.org/)
+and [Lombok](https://projectlombok.org/). Don't worry
 if you haven't used this framework or libraries before - use the existing implementation and tests as a guide.
 
 ## Starting the application
+
 The application can be started using Gradle:
+
 ```shell
 ./gradlew bootRun
 ```
+
 Once started the application will return product information from the product search API via this endpoint:
 
 [`http://localhost:8080/products/dresses`](http://localhost:8080/products/dresses)
 
 The Open API documentation for the endpoint can be found here:
 
-[`http://localhost:8080/swagger-ui/`](http://localhost:8080/swagger-ui/)
+[`http://localhost:8080/swagger-ui/index.html`](http://localhost:8080/swagger-ui/index.html)
 
 ## Your Brief
-We would like you to add a *new* restful endpoint that only returns dresses reduced in price, with a response body as follows:
+
+We would like you to add a *new* restful endpoint that only returns dresses reduced in price, with a response body as
+follows:
+
 ```
 [
   {
@@ -30,27 +39,34 @@ We would like you to add a *new* restful endpoint that only returns dresses redu
   }
 ]
 ```
+
 Pay particular attention to:
 
 ### nowPrice (String)
+
 Current price represented as a string, including the currency, e.g. “£1.75”.
+
 * For values of £10 or greater that are integers, show a price without decimal places, e.g. "£10", "£200"
 * Otherwise, show price to 2 decimal places, e.g. "£9.00", “£10.43”
 
 ### priceLabel (String)
-Highlights the discount that has been applied to this product. The format returned depends on the value of (optional) query parameter `labelType`
 
-| labelType | format of priceLabel                                                                         |
-| ------ |----------------------------------------------------------------------------------------------|
-| `ShowWasNow` | “Was £x.xx, now £y.yy”                                                                       |
-| `ShowWasThenNow` | “Was £x.xx, then £y.yy, now £z.zz”. If there is no value in price.then, display as per ShowWasNow. |
-| `ShowPercDscount` | “x% off - now £y.yy”. This should be the percentage reduction from the `was` price.          |
+Highlights the discount that has been applied to this product. The format returned depends on the value of (optional)
+query parameter `labelType`
+
+| labelType         | format of priceLabel                                                                               |
+|-------------------|----------------------------------------------------------------------------------------------------|
+| `ShowWasNow`      | “Was £x.xx, now £y.yy”                                                                             |
+| `ShowWasThenNow`  | “Was £x.xx, then £y.yy, now £z.zz”. If there is no value in price.then, display as per ShowWasNow. |
+| `ShowPercDscount` | “x% off - now £y.yy”. This should be the percentage reduction from the `was` price.                |
 
 * Prices within the label should be formatted as per nowPrice above.
 * If `labelType` is not specified or has any other value, display as per ShowWasNow.
 
 ### Trapping errors with the data provided by the API
-If there is invalid data returned from the internal api providing the dresses data, prefer an empty string / assume a value of zero / skip the record rather than creating complex error handling.
+
+If there is invalid data returned from the internal api providing the dresses data, prefer an empty string / assume a
+value of zero / skip the record rather than creating complex error handling.
 
 ## Things we're looking for
 
@@ -62,11 +78,12 @@ If there is invalid data returned from the internal api providing the dresses da
 ## Ready to begin ?
 
 - Firstly register a GitLab user and login to GitLab.
-- When logged in, go to the top of this repository and click the `Request Access` link.  That lets us know who you are in GitLab.
+- When logged in, go to the top of this repository and click the `Request Access` link. That lets us know who you are in
+  GitLab.
 - Next click the `Fork` link, top right.
 - Make sure the Visibility Level is set to __PRIVATE__
 - Click `Fork project`
-- Then clone your new fork and start coding.  
+- Then clone your new fork and start coding.
 
 ## Submitting your code
 
