@@ -73,7 +73,6 @@ value of zero / skip the record rather than creating complex error handling.
 - Unit tests are important. We’d like to see a TDD approach to writing the app.
 - Put all your assumptions, notes, instructions and improvement suggestions into your README.md.
 - We'll be assessing your coding style and how you've approached this task.
-- We don't expect you to spend too long on this, as a guide 3 hours is usually enough.
 
 ## Ready to begin ?
 
