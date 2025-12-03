@@ -77,8 +77,6 @@ value of zero / skip the record rather than creating complex error handling.
 ## Ready to begin ?
 
 - Firstly register a GitLab user and login to GitLab.
-- When logged in, go to the top of this repository and click the `Request Access` link. That lets us know who you are in
-  GitLab.
 - Next click the `Fork` link, top right.
 - Make sure the Visibility Level is set to __PRIVATE__
 - Click `Fork project`
