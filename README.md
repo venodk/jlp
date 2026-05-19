@@ -73,6 +73,8 @@ value of zero / skip the record rather than creating complex error handling.
 - Unit tests are important. We’d like to see a TDD approach to writing the app.
 - Put all your assumptions, notes, instructions and improvement suggestions into your README.md.
 - We'll be assessing your coding style and how you've approached this task.
+- You can use AI tooling to assist you, but we expect you to guide it - and we expect to see your process in the commit
+  history. As with any "exam", we want to see your working.
 
 ## Ready to begin ?
 
