@@ -2,6 +2,8 @@ package com.johnlewis.betechtest.products.service;
 
 import com.johnlewis.betechtest.products.mapper.ProductMapper;
 import com.johnlewis.betechtest.products.mapper.ProductMapperImpl;
+import com.johnlewis.betechtest.products.mapper.ReducedProductMapper;
+import com.johnlewis.betechtest.products.mapper.ReducedProductMapperImpl;
 import com.johnlewis.betechtest.products.response.Display;
 import com.johnlewis.betechtest.products.response.Product;
 import com.johnlewis.betechtest.products.response.ProductDto;
@@ -37,7 +39,8 @@ class DressesServiceTest {
 
     private final RestTemplate restTemplate = mock(RestTemplate.class);
     private final ProductMapper productMapper = spy(ProductMapperImpl.class);
-    private final DressesService dressesService = new DressesService(restTemplate, productMapper, "apiUrl");
+    private final ReducedProductMapper reducedProductMapper = spy(ReducedProductMapperImpl.class);
+    private final DressesService dressesService = new DressesService(restTemplate, productMapper, reducedProductMapper, "apiUrl");
 
     @Test
     void shouldReturnEmptyListWhenExceptionThrown() {

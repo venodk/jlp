@@ -88,7 +88,7 @@ public class ProductsControllerIntegrationTest {
                 .andExpect(jsonPath("$[0].productId").value("109944367"))
                 .andExpect(jsonPath("$[0].title").value("John Lewis Kids' Floral Smock Jersey Dress"))
                 .andExpect(jsonPath("$[0].nowPrice").value("£6.00"))
-                .andExpect(jsonPath("$[0].priceLabel").value("Was £12.00, now £6.00"));
+                .andExpect(jsonPath("$[0].priceLabel").value("Was £12, now £6.00"));
 
         mockServer.verify();
     }
