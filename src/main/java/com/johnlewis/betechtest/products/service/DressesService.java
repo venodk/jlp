@@ -52,14 +52,14 @@ public class DressesService {
         return products;
     }
 
-    public List<ReducedProduct> getReducedPriceDresses() {
+    public List<ReducedProduct> getReducedPriceDresses(String labelType) {
         ProductResponse productResponse = getProductsFromApi();
         if (productResponse == null || productResponse.getProducts() == null) {
             return new ArrayList<>();
         }
         return productResponse.getProducts().stream()
                 .filter(this::isReduced)
-                .map(reducedProductMapper::toReducedProduct)
+                .map(productDto -> reducedProductMapper.toReducedProduct(productDto, labelType))
                 .collect(Collectors.toList());
     }
 

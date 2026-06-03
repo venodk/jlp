@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -32,7 +33,8 @@ public class ProductsController {
 
     @GetMapping(value = "/dresses/reduced", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Endpoint to obtain reduced dress information")
-    public ResponseEntity<List<ReducedProduct>> getReducedDresses() {
-        return ResponseEntity.ok(this.dressesService.getReducedPriceDresses());
+    public ResponseEntity<List<ReducedProduct>> getReducedDresses(
+            @RequestParam(value = "labelType", required = false, defaultValue = "ShowWasNow") String labelType) {
+        return ResponseEntity.ok(this.dressesService.getReducedPriceDresses(labelType));
     }
 }
