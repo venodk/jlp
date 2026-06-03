@@ -2,7 +2,8 @@ package com.johnlewis.betechtest.products.controller;
 
 import com.johnlewis.betechtest.products.ProductsApplication;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -76,19 +77,31 @@ public class ProductsControllerIntegrationTest {
                 "}";
     }
 
-    @Test
-    public void whenGetDressesWithReducedPrice_thenReturnsReducedDressesFormatted() throws Exception {
+    @ParameterizedTest
+    @CsvSource({
+            "ShowWasNow, 'Was £12, now £6.00'",
+            "ShowWasThenNow, 'Was £12, then £8.00, now £6.00'",
+            "ShowPercDscount, '50% off - now £6.00'",
+            "UnknownLabel, 'Was £12, now £6.00'", // Fallback to ShowWasNow
+            ", 'Was £12, now £6.00'" // No label provided, fallback to ShowWasNow
+    })
+    public void whenGetDressesWithLabelType_thenReturnsFormattedLabel(String labelType, String expectedLabel) throws Exception {
         String mockApiResponse = createSingleProductResponse("109944367", "John Lewis Kids' Floral Smock Jersey Dress", "£6.00", "£12.00", "£8.00");
         mockExternalApi(mockApiResponse);
 
-        mockMvc.perform(get("/products/dresses/reduced"))
+        String url = "/products/dresses/reduced";
+        if (labelType != null) {
+            url += "?labelType=" + labelType;
+        }
+
+        mockMvc.perform(get(url))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isArray())
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].productId").value("109944367"))
                 .andExpect(jsonPath("$[0].title").value("John Lewis Kids' Floral Smock Jersey Dress"))
                 .andExpect(jsonPath("$[0].nowPrice").value("£6.00"))
-                .andExpect(jsonPath("$[0].priceLabel").value("Was £12, now £6.00"));
+                .andExpect(jsonPath("$[0].priceLabel").value(expectedLabel));
 
         mockServer.verify();
     }
