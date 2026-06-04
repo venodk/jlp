@@ -77,9 +77,16 @@ public class DressesService {
             return false;
         }
 
-        BigDecimal wasPrice = new BigDecimal(wasPriceStr.replace("£", ""));
-        BigDecimal nowPrice = new BigDecimal(nowPriceStr.replace("£", ""));
-        return nowPrice.compareTo(wasPrice) < 0;
+        try {
+            BigDecimal wasPrice = new BigDecimal(wasPriceStr.replace("£", ""));
+            BigDecimal nowPrice = new BigDecimal(nowPriceStr.replace("£", ""));
+            return nowPrice.compareTo(wasPrice) < 0;
+        } catch (NumberFormatException e) {
+            // As per README, if data is invalid, skip the record.
+            // Returning false here will filter out this product from the stream.
+            System.out.println("Could not parse price for product " + productDto.getProductId() + ". Skipping.");
+            return false;
+        }
     }
 
     private ProductResponse getProductsFromApi() {
