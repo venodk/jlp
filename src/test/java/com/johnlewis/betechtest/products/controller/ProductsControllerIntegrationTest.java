@@ -100,8 +100,9 @@ public class ProductsControllerIntegrationTest {
                 Arguments.of(null, "Was £12, now £6.00", "£6.00", "£12.00", "£8.00", "£6.00"),
 
                 // Decimal price formatting tests (< 10 or with decimals)
-                Arguments.of("ShowWasNow", "Was £25, now £9.50", "£9.50", "£25.00", null, "£9.50"),
-                Arguments.of("ShowWasThenNow", "Was £25, then £15, now £9.50", "£9.50", "£25.00", "£15.00", "£9.50"),
+                Arguments.of("ShowWasNow", "Was £25, now £9.50", "£9.50", "£25.03", null, "£9.50"),
+                Arguments.of("ShowWasNow", "Was £25, now £19.50", "£19.50", "£25.00", null, "£19.50"),
+                Arguments.of("ShowWasThenNow", "Was £25, then £15, now £9.50", "£9.50", "£25.00", "£15.01", "£9.50"),
                 Arguments.of("ShowPercDscount", "62% off - now £9.50", "£9.50", "£25.00", null, "£9.50"),
                 
                 // Edge cases with formatting
